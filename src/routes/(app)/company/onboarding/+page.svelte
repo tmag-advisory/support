@@ -13,6 +13,7 @@
 	import Button from '$lib/components/ui/Button.svelte';
 	import Modal from '$lib/components/ui/Modal.svelte';
 	import LoadingSpinner from '$lib/components/ui/LoadingSpinner.svelte';
+	import LaunchDiscountBanner from '$lib/components/ui/LaunchDiscountBanner.svelte';
 	import { formatDateTime } from '$lib/utils';
 
 	let requests = $state<CompanyOnboardingRequest[]>([]);
@@ -74,6 +75,8 @@
 	title="Company Registrations"
 	description="Review company onboarding requests"
 />
+
+<LaunchDiscountBanner variant="page" class="mb-4" />
 
 <div class="mb-4 flex gap-2">
 	<Button
