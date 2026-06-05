@@ -15,14 +15,14 @@
   let loading = $state(true);
   let showEditor = $state(false);
   let editing = $state<BlogPost | null>(null);
-  let form = $state({ title: '', content: '', excerpt: '', published: false });
+  let form = $state({ title: '', content: '', excerpt: '', published: false, slug: '' });
   let showDeleteConfirm = $state(false);
   let deleteId = $state(0);
 
   async function loadPosts() {
     loading = true;
     try {
-      posts = (await getBlogPosts()).data.content ?? [];
+      posts = (await getBlogPosts()).data.data ?? [];
     } catch (e) {
       console.error(e);
     } finally {
@@ -36,14 +36,13 @@
 
   function openCreate() {
     editing = null;
-    form = { title: '', content: '', excerpt: '', published: false };
+    form = { title: '', content: '', excerpt: '', published: false, slug: '' };
     showEditor = true;
   }
 
   function openEdit(post: BlogPost) {
     editing = post;
-    form = { title: post.title, content: post.content, excerpt: post.excerpt || '', published: post.published ?? false };
-    showEditor = true;
+    form = { title: post.title, content: post.content, excerpt: post.excerpt || '', published: post.isPublished ?? false, slug: post.slug || '' };
   }
 
   async function handleSave() {
@@ -83,7 +82,7 @@
         <td class="px-4 py-3 text-sm text-heading">{post.title}</td>
         <td class="px-4 py-3 text-sm text-body">{post.slug || '—'}</td>
         <td class="px-4 py-3">
-          {#if post.published}
+          {#if post.isPublished}
             <Badge text="Published" variant="success" />
           {:else}
             <Badge text="Draft" variant="default" />

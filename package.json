@@ -23,6 +23,11 @@
 	},
 	"dependencies": {
 		"@tanstack/svelte-query": "^6.1.18",
+		"@tiptap/core": "^3.24.0",
+		"@tiptap/extension-image": "^3.24.0",
+		"@tiptap/extension-placeholder": "^3.24.0",
+		"@tiptap/pm": "^3.24.0",
+		"@tiptap/starter-kit": "^3.24.0",
 		"axios": "^1.15.1",
 		"clsx": "^2.1.1",
 		"lucide-svelte": "^1.0.1",
