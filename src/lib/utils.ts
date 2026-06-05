@@ -102,3 +102,13 @@ export function severityColor(severity: string): string {
     if (s === "medium") return "bg-warning/10 text-warning";
     return "bg-info/10 text-info";
 }
+
+export function slugify(value: string): string {
+    return value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+}

@@ -12,6 +12,18 @@ export interface PaginatedData<T> {
   number?: number;
 }
 
+export interface Pagination {
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+export interface PaginatedResponse<T> {
+  data: T[];
+  pagination: Pagination;
+}
+
 // ─── Auth ────────────────────────────────────────────────────────────
 
 export interface AdminUser {
@@ -322,16 +334,62 @@ export interface CompanyOnboardingRequest {
 
 // ─── Content ─────────────────────────────────────────────────────────
 
+export interface BlogCategory {
+  id: number;
+  name: string;
+  slug: string;
+  description?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface BlogTag {
+  id: number;
+  name: string;
+  slug: string;
+}
+
 export interface BlogPost {
   id: number;
   title: string;
+  slug: string;
+  excerpt: string;
   content: string;
-  excerpt?: string;
-  slug?: string;
-  featuredImage?: string;
-  published?: boolean;
+  category?: BlogCategory | null;
+  tags: BlogTag[];
+  readTime?: number;
+  publishedAt?: string | null;
+  isPublished: boolean;
+  userId?: number | null;
+  authorName?: string | null;
+  featuredImageId?: number | null;
+  featuredImageUrl?: string | null;
   createdAt?: string;
   updatedAt?: string;
+}
+
+export interface BlogPostInput {
+  title: string;
+  slug: string;
+  excerpt: string;
+  content: string;
+  categoryId?: number | null;
+  tags?: string[];
+  publishedAt?: string | null;
+  isPublished?: boolean;
+  featuredImageId?: number | null;
+}
+
+export interface BlogCategoryInput {
+  name: string;
+  slug?: string;
+  description?: string;
+}
+
+export interface BlogImageUpload {
+  id: number;
+  url: string;
+  fileName: string;
 }
 
 export interface FaqItem {

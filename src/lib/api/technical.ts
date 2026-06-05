@@ -2,6 +2,7 @@ import api from './axios';
 import type {
   ApiResponse,
   PaginatedData,
+  PaginatedResponse,
   DashboardStats,
   SystemStatus,
   SystemLog,
@@ -14,6 +15,11 @@ import type {
   Ebook,
   EbookVersion,
   BlogPost,
+  BlogCategory,
+  BlogTag,
+  BlogPostInput,
+  BlogCategoryInput,
+  BlogImageUpload,
   FaqItem,
   ContactSubmission,
   Country,
@@ -318,29 +324,69 @@ export async function uploadEbookPdf(formData: FormData) {
 // ─── Blog ────────────────────────────────────────────────────────────
 
 export async function getBlogPosts(params?: { page?: number; size?: number }) {
-  const { data } = await api.get<ApiResponse<PaginatedData<BlogPost>>>('/blog-posts', {
+  const { data } = await api.get<ApiResponse<PaginatedResponse<BlogPost>>>('/admin/blog-posts', {
     params
   });
   return data;
 }
 
 export async function getBlogPost(id: number) {
-  const { data } = await api.get<ApiResponse<BlogPost>>(`/blog-posts/${id}`);
+  const { data } = await api.get<ApiResponse<BlogPost>>(`/admin/blog-posts/${id}`);
   return data;
 }
 
-export async function createBlogPost(body: Partial<BlogPost>) {
-  const { data } = await api.post<ApiResponse<BlogPost>>('/blog-posts', body);
+export async function createBlogPost(body: BlogPostInput) {
+  const { data } = await api.post<ApiResponse<BlogPost>>('/admin/blog-posts', body);
   return data;
 }
 
-export async function updateBlogPost(id: number, body: Partial<BlogPost>) {
-  const { data } = await api.put<ApiResponse<BlogPost>>(`/blog-posts/${id}`, body);
+export async function updateBlogPost(id: number, body: BlogPostInput) {
+  const { data } = await api.put<ApiResponse<BlogPost>>(`/admin/blog-posts/${id}`, body);
   return data;
 }
 
 export async function deleteBlogPost(id: number) {
-  const { data } = await api.delete<ApiResponse<void>>(`/blog-posts/${id}`);
+  const { data } = await api.delete<ApiResponse<void>>(`/admin/blog-posts/${id}`);
+  return data;
+}
+
+export async function uploadBlogImage(file: File) {
+  const formData = new FormData();
+  formData.append('file', file);
+  const { data } = await api.post<ApiResponse<BlogImageUpload>>(
+    '/admin/blog-posts/upload-image',
+    formData,
+    { headers: { 'Content-Type': 'multipart/form-data' } }
+  );
+  return data;
+}
+
+// ─── Blog Categories ──────────────────────────────────────────────────
+
+export async function getBlogCategories() {
+  const { data } = await api.get<ApiResponse<BlogCategory[]>>('/admin/blog-categories');
+  return data;
+}
+
+export async function createBlogCategory(body: BlogCategoryInput) {
+  const { data } = await api.post<ApiResponse<BlogCategory>>('/admin/blog-categories', body);
+  return data;
+}
+
+export async function updateBlogCategory(id: number, body: BlogCategoryInput) {
+  const { data } = await api.put<ApiResponse<BlogCategory>>(`/admin/blog-categories/${id}`, body);
+  return data;
+}
+
+export async function deleteBlogCategory(id: number) {
+  const { data } = await api.delete<ApiResponse<void>>(`/admin/blog-categories/${id}`);
+  return data;
+}
+
+// ─── Blog Tags ────────────────────────────────────────────────────────
+
+export async function getBlogTags() {
+  const { data } = await api.get<ApiResponse<BlogTag[]>>('/blog-tags');
   return data;
 }
 
